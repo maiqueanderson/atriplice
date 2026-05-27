@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Permanent+Marker&family=Rubik+Dirt&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Rubik Dirt", cursive;
+  --font-marker: "Permanent Marker", cursive;
+  --font-sans: "Outfit", sans-serif;
+
+  --color-slate-deep: #070a13;
+  --color-slate-dark: #0f172a;
+  --color-storm-gray: #334155;
+  --color-storm-dark: #181e29;
+  --color-dusty-lavender: #3b82f6; /* Agora mapeado para o azul de destaque elétrico */
+  --color-lavender-dark: #1d4ed8;    /* Azul elétrico escuro */
+  --color-creamy-white: #f8fafc;
+  --color-creamy-muted: #94a3b8;
+}
+
+/* Custom Base Rules */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-slate-deep);
+  color: var(--color-creamy-white);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  background-color: #070a13;
+}
+
+/* Custom Utilities */
+.font-grunge {
+  font-family: var(--font-display);
+}
+
+.font-grafite {
+  font-family: var(--font-marker);
+}
+
+/* Gritty Film Grain Overlay style */
+.noise-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  content: "";
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Tape Cassette & Vinyl Spin Styles */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Custom Scrollbar for Grunge Aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070a13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid #070a13;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6; /* Destacado em azul */
+}
+
+/* Text Selection */
+::selection {
+  background-color: rgba(59, 130, 246, 0.3); /* Destaque azul */
+  color: #ffffff;
+}
